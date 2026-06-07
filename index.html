@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PNK SHOP TH — รหัสเกมคุณภาพสูง</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Raleway',sans-serif;background:#0a0a0f;color:#e8e0d0;min-height:100vh}
+
+/* NAV */
+.nav{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 2rem;border-bottom:1px solid rgba(197,168,110,0.2);background:rgba(10,10,15,0.98);position:sticky;top:0;z-index:100}
+.logo{font-family:'Cinzel',serif;font-size:1.4rem;color:#c5a86e;letter-spacing:3px}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{color:#a09070;font-size:0.8rem;letter-spacing:2px;text-decoration:none;text-transform:uppercase;transition:color 0.3s}
+.nav-links a:hover{color:#c5a86e}
+.cart-btn{background:transparent;border:1px solid #c5a86e;color:#c5a86e;padding:0.4rem 1.2rem;font-family:'Raleway',sans-serif;font-size:0.75rem;letter-spacing:2px;cursor:pointer;transition:all 0.3s}
+.cart-btn:hover{background:#c5a86e;color:#0a0a0f}
+
+/* HERO */
+.hero{text-align:center;padding:5rem 2rem 4rem;background:radial-gradient(ellipse at center top, rgba(197,168,110,0.08) 0%, transparent 70%);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:1px;height:100%;background:linear-gradient(to bottom,rgba(197,168,110,0.3),transparent)}
+.hero-tag{font-size:0.7rem;letter-spacing:5px;color:#c5a86e;text-transform:uppercase;margin-bottom:1.2rem}
+.hero h1{font-family:'Cinzel',serif;font-size:3rem;font-weight:600;color:#f0e8d8;line-height:1.2;margin-bottom:1rem}
+.hero p{color:#7a7060;font-size:0.9rem;letter-spacing:1px;max-width:420px;margin:0 auto 2.5rem;line-height:1.8}
+.hero-btn{background:#c5a86e;color:#0a0a0f;border:none;padding:0.9rem 2.8rem;font-family:'Cinzel',serif;font-size:0.85rem;letter-spacing:3px;cursor:pointer;transition:all 0.3s}
+.hero-btn:hover{background:#d4b87e;transform:translateY(-2px)}
+
+/* DIVIDER */
+.divider{display:flex;align-items:center;gap:1rem;padding:0 2rem;margin:2rem 0 1rem}
+.divider-line{flex:1;height:1px;background:rgba(197,168,110,0.2)}
+.divider-text{font-family:'Cinzel',serif;font-size:0.75rem;color:#c5a86e;letter-spacing:3px;white-space:nowrap}
+
+/* CATEGORIES */
+.categories{display:flex;gap:0.5rem;padding:0.5rem 2rem 1.2rem;overflow-x:auto}
+.cat-btn{background:transparent;border:1px solid rgba(197,168,110,0.3);color:#7a7060;padding:0.4rem 1.2rem;font-family:'Raleway',sans-serif;font-size:0.75rem;letter-spacing:2px;cursor:pointer;transition:all 0.3s;white-space:nowrap;text-transform:uppercase}
+.cat-btn.active,.cat-btn:hover{border-color:#c5a86e;color:#c5a86e}
+
+/* PRODUCTS */
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1px;background:rgba(197,168,110,0.1);margin:0 2rem 3rem}
+.product-card{background:#0d0d12;padding:1.5rem;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden}
+.product-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#c5a86e,transparent);opacity:0;transition:opacity 0.3s}
+.product-card:hover::before{opacity:1}
+.product-card:hover{background:#111118}
+.game-icon{width:60px;height:60px;border-radius:8px;margin-bottom:1rem;display:flex;align-items:center;justify-content:center;font-size:1.8rem}
+.product-badge{position:absolute;top:1rem;right:1rem;font-size:0.6rem;letter-spacing:2px;padding:0.2rem 0.5rem;text-transform:uppercase}
+.badge-sale{background:rgba(197,168,110,0.15);color:#c5a86e;border:1px solid rgba(197,168,110,0.3)}
+.badge-hot{background:rgba(220,80,60,0.15);color:#e06050;border:1px solid rgba(220,80,60,0.3)}
+.badge-new{background:rgba(80,180,120,0.15);color:#50b878;border:1px solid rgba(80,180,120,0.3)}
+.product-name{font-family:'Cinzel',serif;font-size:0.9rem;color:#e0d8c8;margin-bottom:0.3rem}
+.product-type{font-size:0.7rem;color:#5a5040;letter-spacing:2px;text-transform:uppercase;margin-bottom:0.8rem}
+.product-price{font-size:1.1rem;color:#c5a86e;font-weight:600}
+.product-old-price{font-size:0.8rem;color:#4a4030;text-decoration:line-through;margin-right:0.5rem}
+.add-btn{width:100%;margin-top:1rem;background:transparent;border:1px solid rgba(197,168,110,0.3);color:#7a7060;padding:0.5rem;font-family:'Raleway',sans-serif;font-size:0.7rem;letter-spacing:2px;cursor:pointer;transition:all 0.3s;text-transform:uppercase}
+.add-btn:hover{border-color:#c5a86e;color:#c5a86e;background:rgba(197,168,110,0.05)}
+
+/* FEATURES */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(197,168,110,0.1);margin:0 2rem 3rem}
+.feature{background:#0d0d12;padding:2rem;text-align:center}
+.feature-icon{font-size:1.8rem;margin-bottom:1rem}
+.feature-title{font-family:'Cinzel',serif;font-size:0.85rem;color:#c5a86e;letter-spacing:2px;margin-bottom:0.5rem}
+.feature-desc{font-size:0.78rem;color:#5a5040;line-height:1.8}
+
+/* HOW TO BUY */
+.howto{margin:0 2rem 3rem;padding:2rem;border:1px solid rgba(197,168,110,0.15);background:#0d0d12}
+.howto-title{font-family:'Cinzel',serif;font-size:1rem;color:#c5a86e;letter-spacing:3px;margin-bottom:1.5rem;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.step{text-align:center}
+.step-num{width:40px;height:40px;border:1px solid rgba(197,168,110,0.4);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:0.9rem;color:#c5a86e;margin:0 auto 0.8rem}
+.step-text{font-size:0.75rem;color:#7a7060;line-height:1.6}
+
+/* CONTACT */
+.contact{margin:0 2rem 3rem;text-align:center}
+.contact-title{font-family:'Cinzel',serif;font-size:0.85rem;color:#c5a86e;letter-spacing:3px;margin-bottom:1rem}
+.contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.contact-link{background:transparent;border:1px solid rgba(197,168,110,0.3);color:#a09070;padding:0.5rem 1.5rem;font-size:0.78rem;letter-spacing:2px;text-decoration:none;transition:all 0.3s;display:inline-block}
+.contact-link:hover{border-color:#c5a86e;color:#c5a86e}
+
+/* FOOTER */
+.footer{text-align:center;padding:2rem;border-top:1px solid rgba(197,168,110,0.15);margin-top:1rem}
+.footer p{font-size:0.7rem;color:#3a3020;letter-spacing:2px}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;right:2rem;background:#c5a86e;color:#0a0a0f;padding:0.8rem 1.5rem;font-size:0.8rem;letter-spacing:1px;transform:translateY(100px);opacity:0;transition:all 0.3s;z-index:999;font-family:'Raleway',sans-serif}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* CART MODAL */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:200;justify-content:flex-end}
+.overlay.open{display:flex}
+.cart-panel{background:#0d0d12;width:340px;height:100%;overflow-y:auto;padding:2rem;border-left:1px solid rgba(197,168,110,0.2)}
+.cart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem}
+.cart-header h2{font-family:'Cinzel',serif;font-size:1rem;color:#c5a86e;letter-spacing:2px}
+.close-btn{background:transparent;border:none;color:#7a7060;font-size:1.2rem;cursor:pointer}
+.close-btn:hover{color:#c5a86e}
+.cart-item{display:flex;justify-content:space-between;align-items:center;padding:0.8rem 0;border-bottom:1px solid rgba(197,168,110,0.1);font-size:0.82rem}
+.cart-item-name{color:#e0d8c8}
+.cart-item-price{color:#c5a86e}
+.cart-total{margin-top:1.5rem;display:flex;justify-content:space-between;font-family:'Cinzel',serif;font-size:0.9rem}
+.cart-total span:last-child{color:#c5a86e}
+.checkout-btn{width:100%;margin-top:1.5rem;background:#c5a86e;color:#0a0a0f;border:none;padding:0.9rem;font-family:'Cinzel',serif;font-size:0.85rem;letter-spacing:3px;cursor:pointer;transition:all 0.3s}
+.checkout-btn:hover{background:#d4b87e}
+.empty-cart{text-align:center;color:#5a5040;font-size:0.82rem;margin-top:3rem;letter-spacing:1px}
+
+@media(max-width:600px){
+  .hero h1{font-size:2rem}
+  .features{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="logo">PNK SHOP</div>
+  <div class="nav-links">
+    <a href="#">หน้าแรก</a>
+    <a href="#">สินค้า</a>
+    <a href="#">วิธีซื้อ</a>
+    <a href="#">ติดต่อ</a>
+  </div>
+  <button class="cart-btn" onclick="openCart()">🛒 ตะกร้า (<span id="cart-count">0</span>)</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag">Premium Game Store</div>
+  <h1>รหัสเกม<br>คุณภาพสูง</h1>
+  <p>รับรหัสทันทีหลังชำระเงิน · รับประกันทุกชิ้น · บริการ 24/7</p>
+  <button class="hero-btn" onclick="document.querySelector('.products').scrollIntoView({behavior:'smooth'})">ดูสินค้าทั้งหมด</button>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-text">สินค้าของเรา</div>
+  <div class="divider-line"></div>
+</div>
+
+<div class="categories">
+  <button class="cat-btn active" onclick="filterCat(this,'all')">ทั้งหมด</button>
+  <button class="cat-btn" onclick="filterCat(this,'steam')">Steam</button>
+  <button class="cat-btn" onclick="filterCat(this,'playstation')">PlayStation</button>
+  <button class="cat-btn" onclick="filterCat(this,'xbox')">Xbox</button>
+  <button class="cat-btn" onclick="filterCat(this,'nintendo')">Nintendo</button>
+  <button class="cat-btn" onclick="filterCat(this,'mobile')">Mobile</button>
+</div>
+
+<div class="products" id="products">
+  <div class="product-card" data-cat="steam">
+    <div class="product-badge badge-hot">Hot</div>
+    <div class="game-icon" style="background:rgba(197,168,110,0.1)">🎮</div>
+    <div class="product-name">Steam Wallet 150</div>
+    <div class="product-type">Steam · บัตรเงิน</div>
+    <div><span class="product-price">฿150</span></div>
+    <button class="add-btn" onclick="addCart('Steam Wallet 150','150')">เพิ่มลงตะกร้า</button>
+  </div>
+  <div class="product-card" data-cat="steam">
+    <div class="product-badge badge-sale">Sale</div>
+    <div class="game-icon" style="background:rgba(197,168,110,0.1)">🎮</div>
+    <div class="product-name">Steam Wallet 300</div>
+    <div class="product-type">Steam · บัตรเงิน</div>
+    <div><span class="product-old-price">฿320</span><span class="product-price">฿290</span></div>
+    <button class="add-btn" onclick="addCart('Steam Wallet 300','290')">เพิ่มลงตะกร้า</button>
+  </div>
+  <div class="product-card" data-cat="playstation">
+    <div class="product-badge badge-new">New</div>
+    <div class="game-icon" style="background:rgba(80,120,200,0.1)">🎯</div>
+    <div class="product-name">PS Plus 1 เดือน</div>
+    <div class="product-type">PlayStation · Subscription</div>
+    <div><span class="product-old-price">฿299</span><span class="product-price">฿249</span></div>
+    <button class="add-btn" onclick="addCart('PS Plus 1 เดือน','249')">เพิ่มลงตะกร้า</button>
+  </div>
+  <div class="product-card" data-cat="playstation">
+    <div class="game-icon" style="background:rgba(80,120,200,0.1)">🎯</div>
+    <div class="product-name">PS Plus 3 เดือน</div>
+    <div class="product-type">PlayStation · Subscription</div>
+    <div><span class="product-price">฿649</span></div>
+    <button class="add-btn" onclick="addCart('PS Plus 3 เดือน','649')">เพิ่มลงตะกร้า</button>
+  </div>
+  <div class="product-card" data-cat="xbox">
+    <div class="product-badge badge-sale">Sale</div>
+    <div class="game-icon" style="background:rgba(100,200,100,0.1)">🏆</div>
+    <div class="product-name">Xbox Game Pass 1 เดือน</div>
+    <div class="product-type">Xbox · Subscription</div>
+    <div><span class="product-old-price">฿399</span><span class="product-price">฿299</span></div>
+    <button class="add-btn" onclick="addCart('Xbox Game Pass 1 เดือน','299')">เพิ่มลงตะกร้า</button>
+  </div>
+  <div class="product-card" data-cat="nintendo">
+    <div class="game-icon" style="background:rgba(200,80,80,0.1)">🎲</div>
+    <div class="product-name">Nintendo eShop 300</div>
+    <div class="product-type">Nintendo · บัตรเงิน</div>
+    <div><span class="product-price">฿300</span></div>
+    <button class="add-btn" onclick="addCart('Nintendo eShop 300','300')">เพิ่มลงตะกร้า</button>
+  </div>
+  <div class="product-card" data-cat="mobile">
+    <div class="product-badge badge-hot">Hot</div>
+    <div class="game-icon" style="background:rgba(197,168,110,0.1)">⚡</div>
+    <div class="product-name">Valorant Points 1000</div>
+    <div class="product-type">PC · In-game Currency</div>
+    <div><span class="product-price">฿199</span></div>
+    <button class="add-btn" onclick="addCart('Valorant Points 1000','199')">เพิ่มลงตะกร้า</button>
+  </div>
+  <div class="product-card" data-cat="mobile">
+    <div class="product-badge badge-new">New</div>
+    <div class="game-icon" style="background:rgba(80,180,200,0.1)">💎</div>
+    <div class="product-name">Roblox Robux 800</div>
+    <div class="product-type">Mobile · In-game Currency</div>
+    <div><span class="product-price">฿89</span></div>
+    <button class="add-btn" onclick="addCart('Roblox Robux 800','89')">เพิ่มลงตะกร้า</button>
+  </div>
+</div>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-text">วิธีสั่งซื้อ</div>
+  <div class="divider-line"></div>
+</div>
+
+<div class="howto">
+  <div class="howto-title">ขั้นตอนการสั่งซื้อ</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text">เลือกสินค้าที่ต้องการ แล้วกดเพิ่มลงตะกร้า</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text">แจ้งรายการสินค้าผ่าน Line หรือ Facebook</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text">โอนเงินตามยอดที่แจ้ง แล้วส่งสลิป</div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-text">รับรหัสทันที ภายใน 5 นาที</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-text">ทำไมต้องเลือกเรา</div>
+  <div class="divider-line"></div>
+</div>
+
+<div class="features">
+  <div class="feature">
+    <div class="feature-icon">⚡</div>
+    <div class="feature-title">รับรหัสทันที</div>
+    <div class="feature-desc">หลังชำระเงินแล้ว รับรหัสภายใน 5 นาที ทุกวัน</div>
+  </div>
+  <div class="feature">
+    <div class="feature-icon">🔒</div>
+    <div class="feature-title">ปลอดภัย 100%</div>
+    <div class="feature-desc">รับประกันทุกรหัส ถ้าไม่ได้ใช้งานยินดีคืนเงิน</div>
+  </div>
+  <div class="feature">
+    <div class="feature-icon">💬</div>
+    <div class="feature-title">ซัพพอร์ต 24/7</div>
+    <div class="feature-desc">ทีมงานพร้อมช่วยเหลือตลอด 24 ชั่วโมง</div>
+  </div>
+</div>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-text">ติดต่อเรา</div>
+  <div class="divider-line"></div>
+</div>
+
+<div class="contact">
+  <div class="contact-title">ช่องทางการติดต่อ</div>
+  <div class="contact-links">
+    <a class="contact-link" href="#">📱 Line: @pnkshopth</a>
+    <a class="contact-link" href="#">📘 Facebook: PNK SHOP TH</a>
+    <a class="contact-link" href="#">💬 Instagram: @pnkshopth</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>© 2025 PNK SHOP TH · รหัสเกมคุณภาพสูง · ไม่มีมิดเดิ้ลแมน</p>
+</footer>
+
+<div class="toast" id="toast">✓ เพิ่มลงตะกร้าแล้ว</div>
+
+<!-- CART PANEL -->
+<div class="overlay" id="overlay" onclick="closeCartOutside(event)">
+  <div class="cart-panel">
+    <div class="cart-header">
+      <h2>ตะกร้าสินค้า</h2>
+      <button class="close-btn" onclick="closeCart()">✕</button>
+    </div>
+    <div id="cart-items"><div class="empty-cart">ยังไม่มีสินค้าในตะกร้า</div></div>
+    <div class="cart-total" id="cart-total" style="display:none">
+      <span>รวมทั้งหมด</span>
+      <span id="total-price">฿0</span>
+    </div>
+    <button class="checkout-btn" id="checkout-btn" style="display:none" onclick="checkout()">ดำเนินการสั่งซื้อ</button>
+  </div>
+</div>
+
+<script>
+let cartItems = [];
+
+function addCart(name, price){
+  cartItems.push({name, price: parseInt(price)});
+  document.getElementById('cart-count').textContent = cartItems.length;
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2000);
+}
+
+function openCart(){
+  document.getElementById('overlay').classList.add('open');
+  renderCart();
+}
+
+function closeCart(){
+  document.getElementById('overlay').classList.remove('open');
+}
+
+function closeCartOutside(e){
+  if(e.target === document.getElementById('overlay')) closeCart();
+}
+
+function renderCart(){
+  const el = document.getElementById('cart-items');
+  const totalEl = document.getElementById('cart-total');
+  const checkoutBtn = document.getElementById('checkout-btn');
+  if(cartItems.length === 0){
+    el.innerHTML = '<div class="empty-cart">ยังไม่มีสินค้าในตะกร้า</div>';
+    totalEl.style.display = 'none';
+    checkoutBtn.style.display = 'none';
+    return;
+  }
+  let html = '';
+  let total = 0;
+  cartItems.forEach((item, i) => {
+    total += item.price;
+    html += `<div class="cart-item">
+      <span class="cart-item-name">${item.name}</span>
+      <span style="display:flex;gap:0.5rem;align-items:center">
+        <span class="cart-item-price">฿${item.price}</span>
+        <button onclick="removeItem(${i})" style="background:none;border:none;color:#5a5040;cursor:pointer;font-size:0.8rem">✕</button>
+      </span>
+    </div>`;
+  });
+  el.innerHTML = html;
+  document.getElementById('total-price').textContent = '฿' + total;
+  totalEl.style.display = 'flex';
+  checkoutBtn.style.display = 'block';
+}
+
+function removeItem(i){
+  cartItems.splice(i, 1);
+  document.getElementById('cart-count').textContent = cartItems.length;
+  renderCart();
+}
+
+function checkout(){
+  let msg = 'สวัสดีครับ ต้องการสั่งซื้อ:\n';
+  cartItems.forEach(item => msg += `- ${item.name} ฿${item.price}\n`);
+  const total = cartItems.reduce((a,b) => a + b.price, 0);
+  msg += `รวม ฿${total}`;
+  alert('กรุณาติดต่อ Line: @pnkshopth\n\n' + msg);
+}
+
+function filterCat(btn, cat){
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.product-card').forEach(card => {
+    if(cat === 'all' || card.dataset.cat === cat){
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+</script>
+</body>
+</html>
